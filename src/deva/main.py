@@ -1,21 +1,34 @@
-class Deva:
-    def __init__(self) -> None:
-        pass
+import socket
+from typing import Annotated
+from annotated_doc import Doc 
+import uvicorn
 
-    def _get_app(self) -> App:
-        """
-        Handles the socket config accordingly the parameters are passed! 
-        """
-        app = App()
-        return app
+class Deva:
+    def __init__(self, 
+                 title: Annotated[str, Doc(
+                 """
+                 Name of the application
+                 """
+                 )],
+                 description: Annotated[str, Doc(
+                 """
+                 Description for the application
+                 """
+                 )] ) -> None:
+        self.title = title
+        self.description = description
+
+    def _layer_deva(self):
+        ...
 
     def run(self, host):
         """
         Handles the api layer communicating with the app
         Depends on: _get_app() - for handling the socket configuration
         """
-        app: App = self._get_app()
-        return app
+        callable = self._layer_deva();
+        
+        return 
 
 class App:
     ...
